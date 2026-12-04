@@ -10,7 +10,7 @@
       "name": "todox",
       "source": "./plugin",
       "description": "The log your next session resumes from, over the todox MCP server: reads it first, writes it up before finishing.",
-      "homepage": "https://www.todox.dev",
+      "homepage": "https://todox.dev",
       "repository": "https://github.com/beydemirfurkan/todox",
       "license": "MIT"
     }

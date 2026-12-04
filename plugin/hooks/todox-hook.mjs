@@ -27,7 +27,7 @@ function readSavedConfig(env, warn) {
 }
 
 // mcp/hook/config.ts
-var HOSTED_URL = "https://www.todox.dev";
+var HOSTED_URL = "https://todox.dev";
 var tokenFrom = (env) => env.CLAUDE_PLUGIN_OPTION_TOKEN || env.TODOX_TOKEN || void 0;
 function hookConfig(env, pluginRoot, warn, client = "claude-code") {
   const prompted = tokenFrom(env);

@@ -24,7 +24,7 @@ your client reads as global instructions.
 
 ## Install
 
-Most people need none of this section: add `https://www.todox.dev/api/mcp`
+Most people need none of this section: add `https://todox.dev/api/mcp`
 to the agent and approve it in the browser the first time it connects
 (`/mcp` in Claude Code, `codex mcp login todox`, `opencode mcp auth todox`).
 The README's "Connect an agent" has every client's entry. What follows writes
@@ -45,7 +45,7 @@ entry it finds — and writes nothing.
 
 | flag | default | what it is for |
 | --- | --- | --- |
-| `--url` | `https://www.todox.dev/api/mcp` | point at a dev server |
+| `--url` | `https://todox.dev/api/mcp` | point at a dev server |
 | `--token` | `$TODOX_TOKEN`, else a prompt | the agent token |
 | `--transport` | `http` | `stdio` is OpenCode only |
 | `--opencode-layout` | detected | force `v1` or `v2`; see below |
@@ -95,7 +95,7 @@ pnpm install:mcp opencode --opencode-layout v1
 Two questions, two commands. "Does this server answer this token from here?":
 
 ```bash
-pnpm mcp:doctor https://www.todox.dev/api/mcp todox_…
+pnpm mcp:doctor https://todox.dev/api/mcp todox_…
 ```
 
 `initialize`, then `tools/list`, then a real `get_context` call — so auth,

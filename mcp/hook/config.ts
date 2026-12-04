@@ -34,7 +34,7 @@ export interface HookConfig {
 
 export type StopMode = "default" | "off" | "strict";
 
-export const HOSTED_URL = "https://www.todox.dev";
+export const HOSTED_URL = "https://todox.dev";
 
 type Env = Record<string, string | undefined>;
 

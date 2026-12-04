@@ -6,7 +6,7 @@
     "name": "Furkan Beydemir",
     "url": "https://github.com/beydemirfurkan"
   },
-  "homepage": "https://www.todox.dev",
+  "homepage": "https://todox.dev",
   "repository": "https://github.com/beydemirfurkan/todox",
   "license": "MIT",
   "keywords": [
@@ -22,7 +22,7 @@
     "longDescription": "Decisions, dead ends, handoffs and open tasks, kept per repository over the todox MCP server. The session starts with a briefing from the log and is asked for its handoff before it finishes.",
     "developerName": "Furkan Beydemir",
     "category": "Productivity",
-    "websiteURL": "https://www.todox.dev",
+    "websiteURL": "https://todox.dev",
     "composerIcon": "./assets/icon.svg",
     "logo": "./assets/icon.svg"
   },

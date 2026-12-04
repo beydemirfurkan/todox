@@ -2,7 +2,7 @@
   "mcpServers": {
     "todox": {
       "type": "http",
-      "url": "https://www.todox.dev/api/mcp"
+      "url": "https://todox.dev/api/mcp"
     }
   }
 }

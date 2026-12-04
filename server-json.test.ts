@@ -78,7 +78,7 @@ describe("the registry entry", () => {
   it("points at the hosted endpoint over streamable-http", () => {
     expect(remotes).toHaveLength(1);
     expect(remotes[0]!.type).toBe("streamable-http");
-    expect(remotes[0]!.url).toBe("https://www.todox.dev/api/mcp");
+    expect(remotes[0]!.url).toBe("https://todox.dev/api/mcp");
   });
 
   it("asks for the token as a required secret header", () => {
