@@ -247,7 +247,15 @@ describe("one host for people", () => {
     expect(res.cookies.get(LANG_COOKIE)).toBeUndefined();
   });
 
-  it.each(["/api/mcp", "/api/oauth/token", "/api/auth/github/callback", "/.well-known/oauth-protected-resource/api/mcp"])(
+  it("moves the Google and GitHub sign-in start, which sets the state cookie", () => {
+    // Reached from an old www tab or a saved link: started there, the state
+    // cookie lands on www and the callback on the configured host cannot read it.
+    const res = proxy(arriving("/api/auth/github/start?next=%2Faccount", "www.todox.dev"));
+    expect(res.status).toBe(308);
+    expect(location(res)).toBe("https://todox.dev/api/auth/github/start?next=%2Faccount");
+  });
+
+  it.each(["/api/mcp", "/api/oauth/token", "/api/rpc", "/.well-known/oauth-protected-resource/api/mcp"])(
     "leaves %s where the client called it",
     (path) => {
       // Agents were configured with www and keep working there; the metadata
