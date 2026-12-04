@@ -158,6 +158,18 @@ function claimedLang(req: NextRequest): NextResponse | undefined {
 const MACHINE_PREFIXES = ["/api/", "/.well-known/"];
 
 /**
+ * The one corner of `/api/` a browser walks into: the Google and GitHub
+ * sign-in start. It sets the state cookie, so started on the twin host it
+ * fails at the callback exactly as a page there did. An old tab or a link
+ * someone saved still reaches it on www.
+ */
+const BROWSER_API_PREFIXES = ["/api/auth/"];
+
+const isMachinePath = (pathname: string): boolean =>
+  MACHINE_PREFIXES.some((prefix) => pathname.startsWith(prefix)) &&
+  !BROWSER_API_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+
+/**
  * One host for people: a page asked for on this site's twin (www or bare) is
  * sent to the configured origin.
  *
@@ -170,7 +182,7 @@ const MACHINE_PREFIXES = ["/api/", "/.well-known/"];
  */
 function canonicalHost(req: NextRequest, pathname: string): NextResponse | undefined {
   if (req.method !== "GET" && req.method !== "HEAD") return undefined;
-  if (MACHINE_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return undefined;
+  if (isMachinePath(pathname)) return undefined;
   const configured = publicUrl();
   if (siteBase(req.headers) === configured) return undefined;
   return NextResponse.redirect(`${configured}${pathname}${req.nextUrl.search}`, 308);

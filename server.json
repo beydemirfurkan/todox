@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.beydemirfurkan/todox",
   "description": "Memory for coding agents: the decisions, the dead ends, and where the last session stopped.",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "websiteUrl": "https://todox.dev",
   "repository": {
     "url": "https://github.com/beydemirfurkan/todox",
@@ -15,8 +15,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <token>. Create an agent token on the Account page at https://todox.dev/account.",
-          "isRequired": true,
+          "description": "Optional. Clients that support MCP OAuth sign in through the browser and need no token. Otherwise: Bearer <token>, from https://todox.dev/account.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
