@@ -11,6 +11,7 @@ import {
   isMetadataClientId,
   parseClientMetadataDocument,
   parseRegistrationRequest,
+  protectedResourceMetadata,
   redirectMatches,
   redirectWith,
   siteOrigins,
@@ -196,6 +197,15 @@ describe("site identity", () => {
   it("knows both host forms", () => {
     expect(siteOrigins(BASE)).toEqual(["https://www.todox.dev", "https://todox.dev"]);
     expect(acceptedResources("https://todox.dev")).toContain("https://www.todox.dev/api/mcp");
+  });
+
+  it("names the asked host as the resource and the configured host as the authorisation server", () => {
+    // People sign in on the configured host (www pages redirect there), so an
+    // authorisation server on www would answer with an iss the client never read.
+    expect(protectedResourceMetadata("https://www.todox.dev", "https://todox.dev")).toMatchObject({
+      resource: "https://www.todox.dev/api/mcp",
+      authorization_servers: ["https://todox.dev"],
+    });
   });
 
   it("advertises S256, metadata documents and the iss parameter", () => {

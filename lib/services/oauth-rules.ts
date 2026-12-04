@@ -56,10 +56,19 @@ export function siteOrigins(base: string): string[] {
   return [url.origin, `${url.protocol}//${twin}`];
 }
 
-/** RFC 9728: where a client that was refused finds out how to get a token. */
-export const protectedResourceMetadata = (base: string) => ({
-  resource: mcpResource(base),
-  authorization_servers: [base],
+/**
+ * RFC 9728: where a client that was refused finds out how to get a token.
+ *
+ * Two origins on purpose. `resource` names the host the client asked, because
+ * Claude Code refuses metadata whose resource differs from the server URL it
+ * was given. `authorization_servers` is always the configured origin, because
+ * the person signs in there: www pages redirect to it, so an authorisation
+ * server on www would hand out an `iss` that differs from the issuer the
+ * client read, and the client would drop the code.
+ */
+export const protectedResourceMetadata = (resourceBase: string, authorizationServer: string) => ({
+  resource: mcpResource(resourceBase),
+  authorization_servers: [authorizationServer],
   bearer_methods_supported: ["header"],
   resource_name: "todox",
 });

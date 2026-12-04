@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import proxy from "./proxy";
 import { LANG_COOKIE, SESSION_COOKIE } from "./lib/cookies";
@@ -214,6 +214,65 @@ describe("?lang=", () => {
     // value in the cookie every later request reads.
     const res = proxy(request("/?lang=klingon"));
     expect(res.cookies.get(LANG_COOKIE)).toBeUndefined();
+  });
+});
+
+/**
+ * A request as it reaches the app behind the proxy: the host the visitor typed
+ * is in `x-forwarded-host`, and the method decides whether it may move.
+ */
+const arriving = (path: string, host: string, method = "GET") =>
+  Object.assign(request(path, {}, { "x-forwarded-host": host }), { method });
+
+describe("one host for people", () => {
+  beforeEach(() => vi.stubEnv("TODOX_PUBLIC_URL", "https://todox.dev"));
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("sends a page asked for on www to the configured host, query and all", () => {
+    // Google and GitHub return to the configured host, so a sign-in started on
+    // www left its state cookie where the callback could not read it.
+    const res = proxy(arriving("/login?next=%2Finvite%3Ftoken%3Dabc", "www.todox.dev"));
+    expect(res.status).toBe(308);
+    expect(location(res)).toBe("https://todox.dev/login?next=%2Finvite%3Ftoken%3Dabc");
+  });
+
+  it("moves the consent page too, so iss and the sign-in share one host", () => {
+    const res = proxy(arriving("/oauth/authorize?client_id=x&state=s", "www.todox.dev"));
+    expect(location(res)).toBe("https://todox.dev/oauth/authorize?client_id=x&state=s");
+  });
+
+  it("moves before ?lang= is stored, or the cookie would land on www", () => {
+    const res = proxy(arriving("/?lang=tr", "www.todox.dev"));
+    expect(location(res)).toBe("https://todox.dev/?lang=tr");
+    expect(res.cookies.get(LANG_COOKIE)).toBeUndefined();
+  });
+
+  it.each(["/api/mcp", "/api/oauth/token", "/api/auth/github/callback", "/.well-known/oauth-protected-resource/api/mcp"])(
+    "leaves %s where the client called it",
+    (path) => {
+      // Agents were configured with www and keep working there; the metadata
+      // must name the host they asked.
+      expect(redirected(proxy(arriving(path, "www.todox.dev")))).toBe(false);
+    },
+  );
+
+  it("leaves a form post alone, so an open page does not lose what it sent", () => {
+    expect(redirected(proxy(arriving("/login", "www.todox.dev", "POST")))).toBe(false);
+  });
+
+  it("does nothing on the configured host", () => {
+    expect(redirected(proxy(arriving("/login", "todox.dev")))).toBe(false);
+  });
+
+  it("never sends a visitor to a host the header made up", () => {
+    // The header is the client's to write; only the configured twin counts.
+    expect(redirected(proxy(arriving("/login", "evil.example")))).toBe(false);
+    expect(redirected(proxy(arriving("/login", "10.0.0.5:3000")))).toBe(false);
+  });
+
+  it("works the other way round when www is the configured host", () => {
+    vi.stubEnv("TODOX_PUBLIC_URL", "https://www.todox.dev");
+    expect(location(proxy(arriving("/about", "todox.dev")))).toBe("https://www.todox.dev/about");
   });
 });
 
