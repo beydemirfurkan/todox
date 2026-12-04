@@ -51,7 +51,7 @@ describe("the plugin's hand-written files", () => {
       mcpServers: Record<string, { type: string; url: string; headers?: Record<string, string> }>;
     };
     expect(mcp.mcpServers.todox.type).toBe("http");
-    expect(mcp.mcpServers.todox.url).toBe("https://www.todox.dev/api/mcp");
+    expect(mcp.mcpServers.todox.url).toBe("https://todox.dev/api/mcp");
     expect(mcp.mcpServers.todox.headers).toBeUndefined();
   });
 

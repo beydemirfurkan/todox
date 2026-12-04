@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { LANG_COOKIE, SESSION_COOKIE } from "./lib/cookies";
 import { isLang } from "./lib/i18n";
+import { publicUrl } from "./lib/public-url";
+import { siteBase } from "./lib/server/site-base";
 
 /**
  * UX only. The proxy cannot reach the database, so it can tell you that a
@@ -148,6 +150,32 @@ function claimedLang(req: NextRequest): NextResponse | undefined {
   return res;
 }
 
+/**
+ * Paths a program calls on whichever host it was configured with. A redirect
+ * would cost an agent its POST body on some clients, and Claude Code checks
+ * that the protected-resource metadata names the host it asked.
+ */
+const MACHINE_PREFIXES = ["/api/", "/.well-known/"];
+
+/**
+ * One host for people: a page asked for on this site's twin (www or bare) is
+ * sent to the configured origin.
+ *
+ * Both hosts served every page, but cookies are per host and every link back
+ * from Google, GitHub and the mail is built from `publicUrl()`. A sign-in
+ * started on www set its state cookie on www and came back to the bare host,
+ * which could not read it: the sign-in failed on every attempt, and with no
+ * password sign-up there was no other way in. Only GET and HEAD move, so a
+ * form posted from a page that was already open is not turned into a redirect.
+ */
+function canonicalHost(req: NextRequest, pathname: string): NextResponse | undefined {
+  if (req.method !== "GET" && req.method !== "HEAD") return undefined;
+  if (MACHINE_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return undefined;
+  const configured = publicUrl();
+  if (siteBase(req.headers) === configured) return undefined;
+  return NextResponse.redirect(`${configured}${pathname}${req.nextUrl.search}`, 308);
+}
+
 /** Serve it, or send a visitor with no cookie to the login form. */
 function gate(req: NextRequest, pathname: string): NextResponse {
   if (PUBLIC_EXACT.includes(pathname)) return NextResponse.next();
@@ -200,7 +228,12 @@ export default function proxy(req: NextRequest) {
   const malformed = malformedAction(req);
   if (malformed) return malformed;
 
-  // Before everything: it applies to any page, and the redirect it returns is
+  // Before the language and the gate: both set or read cookies, and a cookie
+  // set on the twin host is one the configured host never sees.
+  const elsewhere = canonicalHost(req, pathname);
+  if (elsewhere) return elsewhere;
+
+  // Before everything else: it applies to any page, and the redirect it returns is
   // what the rules below should be deciding about.
   const claimed = claimedLang(req);
   if (claimed) return claimed;

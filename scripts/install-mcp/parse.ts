@@ -119,7 +119,7 @@ export function parseArgs(argv: string[]): ParsedArgs {
   return {
     openCodeLayout: layoutFlag,
     client: clientName,
-    url: typeof flags.url === "string" ? flags.url : "https://www.todox.dev/api/mcp",
+    url: typeof flags.url === "string" ? flags.url : "https://todox.dev/api/mcp",
     token: typeof flagToken === "string" ? flagToken : process.env.TODOX_TOKEN ?? "",
     transport,
     dryRun: Boolean(flags["dry-run"]),

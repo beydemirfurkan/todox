@@ -104,5 +104,5 @@ jobs:
             ```
 
             The hosted server needs none of this — point any MCP client at
-            https://www.todox.dev/api/mcp with a token. The local package exists
+            https://todox.dev/api/mcp with a token. The local package exists
             for the one thing a remote server cannot do, which is read your disk.

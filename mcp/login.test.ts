@@ -35,6 +35,6 @@ describe("todox-mcp login", () => {
   it("takes the server from --url, then TODOX_URL, then the hosted one", () => {
     expect(serverFrom(["--url", "https://todox.example/"], {})).toBe("https://todox.example");
     expect(serverFrom([], { TODOX_URL: "http://localhost:3000" })).toBe("http://localhost:3000");
-    expect(serverFrom([], {})).toBe("https://www.todox.dev");
+    expect(serverFrom([], {})).toBe("https://todox.dev");
   });
 });

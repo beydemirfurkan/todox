@@ -19,11 +19,11 @@ todox is a small, opinionated workspace for a developer and the agents they work
 
 ## Public pages
 
-- https://www.todox.dev/ — landing page and, when signed in, the dashboard with all projects.
-- https://www.todox.dev/login — sign in.
-- https://www.todox.dev/register — create an account.
-- https://www.todox.dev/forgot — request a password-reset link.
-- https://www.todox.dev/blog — what we measured running todox on our own work; the first post is six weeks of our own log.
+- https://todox.dev/ — landing page and, when signed in, the dashboard with all projects.
+- https://todox.dev/login — sign in.
+- https://todox.dev/register — create an account.
+- https://todox.dev/forgot — request a password-reset link.
+- https://todox.dev/blog — what we measured running todox on our own work; the first post is six weeks of our own log.
 
 Authenticated routes (/p/*, /account, /report, /search) are not listed here. Without a session cookie they redirect to /login, so a link into one will not show you anything.
 
@@ -31,7 +31,7 @@ Authenticated routes (/p/*, /account, /report, /search) are not listed here. Wit
 
 ## Agent surface
 
-- HTTP MCP endpoint: https://www.todox.dev/api/mcp (Streamable HTTP, bearer token).
+- HTTP MCP endpoint: https://todox.dev/api/mcp (Streamable HTTP, bearer token).
 - stdio MCP: pnpm mcp in the repository, configured to talk to the hosted endpoint.
 - Tools: see mcp/tools.ts in the repository. The hosted endpoint and the stdio process expose the same set; the only difference is where the filesystem questions are answered.
 

@@ -3,7 +3,7 @@
   "name": "io.github.beydemirfurkan/todox",
   "description": "Memory for coding agents: the decisions, the dead ends, and where the last session stopped.",
   "version": "0.1.9",
-  "websiteUrl": "https://www.todox.dev",
+  "websiteUrl": "https://todox.dev",
   "repository": {
     "url": "https://github.com/beydemirfurkan/todox",
     "source": "github"
@@ -11,11 +11,11 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://www.todox.dev/api/mcp",
+      "url": "https://todox.dev/api/mcp",
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <token>. Create an agent token on the Account page at https://www.todox.dev/account.",
+          "description": "Bearer <token>. Create an agent token on the Account page at https://todox.dev/account.",
           "isRequired": true,
           "isSecret": true
         }

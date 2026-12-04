@@ -21,7 +21,7 @@ async function main(): Promise<void> {
     process.exit(await runInstallDoctor(argv[1] ?? process.cwd()));
   }
 
-  const url = argv[0] ?? process.env.TODOX_URL ?? "https://www.todox.dev/api/mcp";
+  const url = argv[0] ?? process.env.TODOX_URL ?? "https://todox.dev/api/mcp";
   const token = argv[1] ?? process.env.TODOX_TOKEN ?? "";
   const cwd = argv[2] ?? process.cwd();
   if (!token) {

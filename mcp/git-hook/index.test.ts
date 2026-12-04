@@ -41,7 +41,7 @@ describe("git hook config", () => {
     writeFileSync(join(h, "config.json"), JSON.stringify({ token: "todox_saved", url: "https://self.example" }));
     expect(gitHookConfig({ TODOX_HOME: h }, vi.fn())).toMatchObject({ token: "todox_saved", url: "https://self.example" });
     expect(gitHookConfig({ TODOX_HOME: h, TODOX_TOKEN: "todox_env" }, vi.fn()).token).toBe("todox_env");
-    expect(gitHookConfig({ TODOX_HOME: home() }, vi.fn()).url).toBe("https://www.todox.dev");
+    expect(gitHookConfig({ TODOX_HOME: home() }, vi.fn()).url).toBe("https://todox.dev");
   });
 
   it("warns about a config file it cannot read", () => {

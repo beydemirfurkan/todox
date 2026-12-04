@@ -57,7 +57,7 @@ the digest was injected; in an unregistered one, the checkout's `repo_url`.
 
 What it adds:
 
-- **MCP server** — `https://www.todox.dev/api/mcp`, signed in through the browser. Self-hosting?
+- **MCP server** — `https://todox.dev/api/mcp`, signed in through the browser. Self-hosting?
   Edit `.mcp.json`'s `url`, or use `pnpm install:mcp claude-code --url …` from a
   clone instead of this plugin.
 - **Skill `todox`** — the same text the server sends at `initialize`, loaded by

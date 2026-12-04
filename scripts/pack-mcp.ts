@@ -138,7 +138,7 @@ function main() {
       "todox MCP server (stdio): persistent working memory for coding agents, with local file hashing.",
     license: root.license ?? "MIT",
     repository: { type: "git", url: "git+https://github.com/beydemirfurkan/todox.git" },
-    homepage: "https://www.todox.dev",
+    homepage: "https://todox.dev",
     keywords: ["mcp", "model-context-protocol", "ai-agents", "memory", "todox"],
     bin: { [PACKAGE_NAME]: "mcp/server.js" },
     // Read from the compiled graph, not written by hand, so it cannot drift

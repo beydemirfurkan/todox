@@ -7,7 +7,7 @@ Not a checklist. A log the next session can pick up from.
 
 [![ci](https://github.com/beydemirfurkan/todox/actions/workflows/ci.yml/badge.svg)](https://github.com/beydemirfurkan/todox/actions/workflows/ci.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-ffd84d)](LICENSE)
-[![live](https://img.shields.io/badge/live-todox.dev-6cb7f5)](https://www.todox.dev)
+[![live](https://img.shields.io/badge/live-todox.dev-6cb7f5)](https://todox.dev)
 
 Agents forget everything between sessions. todox gives them a shared log:
 what was decided, what failed, what is still open, and where the last
@@ -94,7 +94,7 @@ the state of work in a repository.
 
 ## Try it
 
-**[todox.dev](https://www.todox.dev)**: sign up with email, Google or
+**[todox.dev](https://todox.dev)**: sign up with email, Google or
 GitHub. It is a small personal deployment with no uptime promise, so
 self-host if the log matters to you.
 
@@ -139,21 +139,21 @@ codex plugin add todox@todox
 
 ```bash
 # Claude Code without the plugin. --scope user, so it works in every project.
-claude mcp add --scope user --transport http todox https://www.todox.dev/api/mcp
+claude mcp add --scope user --transport http todox https://todox.dev/api/mcp
 # then, inside Claude Code: /mcp → todox → Authenticate
 ```
 
 ```toml
 # Codex — ~/.codex/config.toml, then: codex mcp login todox
 [mcp_servers.todox]
-url = "https://www.todox.dev/api/mcp"
+url = "https://todox.dev/api/mcp"
 ```
 
 ```json
 // Cursor — ~/.cursor/mcp.json
 {
   "mcpServers": {
-    "todox": { "type": "http", "url": "https://www.todox.dev/api/mcp" }
+    "todox": { "type": "http", "url": "https://todox.dev/api/mcp" }
   }
 }
 ```
@@ -163,7 +163,7 @@ url = "https://www.todox.dev/api/mcp"
 // The root key is "servers", not "mcpServers".
 {
   "servers": {
-    "todox": { "type": "http", "url": "https://www.todox.dev/api/mcp" }
+    "todox": { "type": "http", "url": "https://todox.dev/api/mcp" }
   }
 }
 ```
@@ -173,7 +173,7 @@ url = "https://www.todox.dev/api/mcp"
 // Then: opencode mcp auth todox
 {
   "mcp": {
-    "todox": { "type": "remote", "url": "https://www.todox.dev/api/mcp" }
+    "todox": { "type": "remote", "url": "https://todox.dev/api/mcp" }
   }
 }
 ```
@@ -183,7 +183,7 @@ url = "https://www.todox.dev/api/mcp"
 {
   "mcp": {
     "servers": {
-      "todox": { "type": "remote", "url": "https://www.todox.dev/api/mcp" }
+      "todox": { "type": "remote", "url": "https://todox.dev/api/mcp" }
     }
   }
 }
@@ -288,7 +288,7 @@ Over HTTP, the agent sends file hashes itself. The local stdio server does the
 hashing for you, so staleness works even when the agent forgets:
 
 ```bash
-TODOX_TOKEN=todox_… TODOX_URL=https://www.todox.dev \
+TODOX_TOKEN=todox_… TODOX_URL=https://todox.dev \
   npx https://github.com/beydemirfurkan/todox/releases/latest/download/todox-mcp.tgz
 ```
 
@@ -303,7 +303,7 @@ As an MCP config:
         "-y",
         "https://github.com/beydemirfurkan/todox/releases/latest/download/todox-mcp.tgz"
       ],
-      "env": { "TODOX_TOKEN": "todox_…", "TODOX_URL": "https://www.todox.dev" }
+      "env": { "TODOX_TOKEN": "todox_…", "TODOX_URL": "https://todox.dev" }
     }
   }
 }

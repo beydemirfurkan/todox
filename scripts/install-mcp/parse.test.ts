@@ -50,7 +50,7 @@ describe("parseArgs", () => {
   it("accepts a known client and defaults", () => {
     expect(parseArgs(["claude-code"])).toEqual({
       client: "claude-code",
-      url: "https://www.todox.dev/api/mcp",
+      url: "https://todox.dev/api/mcp",
       token: "",
       transport: "http",
       dryRun: false,
@@ -134,7 +134,7 @@ describe("parseArgs", () => {
     // and leave positional empty, throwing "client must be one of ...".
     expect(parseArgs(["--dry-run", "claude-code"])).toEqual({
       client: "claude-code",
-      url: "https://www.todox.dev/api/mcp",
+      url: "https://todox.dev/api/mcp",
       token: "",
       transport: "http",
       dryRun: true,
