@@ -15,8 +15,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <token>. Create an agent token on the Account page at https://todox.dev/account.",
-          "isRequired": true,
+          "description": "Optional. Clients that support MCP OAuth sign in through the browser and need no token. Otherwise: Bearer <token>, from https://todox.dev/account.",
+          "isRequired": false,
           "isSecret": true
         }
       ]

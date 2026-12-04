@@ -81,12 +81,15 @@ describe("the registry entry", () => {
     expect(remotes[0]!.url).toBe("https://todox.dev/api/mcp");
   });
 
-  it("asks for the token as a required secret header", () => {
-    // Marked secret so a directory's setup UI masks it rather than printing
-    // it back, and required so nobody is handed a config that 401s.
+  it("offers the token as an optional secret header", () => {
+    // Optional because the endpoint speaks MCP OAuth: a client that supports
+    // it signs in through the browser, and a required header made registry
+    // installs ask for a secret the Account page now files under "advanced".
+    // Kept, and secret, for the clients that take a header only (Smithery's
+    // gateway is one), so a directory's setup UI masks it.
     const auth = remotes[0]!.headers?.find((h) => h.name === "Authorization");
     expect(auth).toBeDefined();
-    expect(auth!.isRequired).toBe(true);
+    expect(auth!.isRequired).toBe(false);
     expect(auth!.isSecret).toBe(true);
   });
 
