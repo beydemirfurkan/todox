@@ -5,6 +5,8 @@
 **Working memory for developers and their agents.**
 Not a checklist. A log the next session can pick up from.
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-beydemirfurkan-todox-e06c23a2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-beydemirfurkan-todox-e06c23a2)
+
 [![ci](https://github.com/beydemirfurkan/todox/actions/workflows/ci.yml/badge.svg)](https://github.com/beydemirfurkan/todox/actions/workflows/ci.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-ffd84d)](LICENSE)
 [![live](https://img.shields.io/badge/live-todox.dev-6cb7f5)](https://todox.dev)
